@@ -16,12 +16,29 @@
   </div>
   <div class="col-md-6">
     <label class="form-label">Categoria</label>
-    <select class="form-select" formControlName="categoriaId">
-      <option [ngValue]="null">Selecione</option>
-      @for (c of categorias(); track c.id) {
-        <option [ngValue]="c.id">{{ c.descricao }} ({{ c.tipo }})</option>
-      }
-    </select>
+  <select
+    class="form-select"
+    formControlName="categoriaId">
+
+    <option [ngValue]="null">
+        Selecione uma categoria
+    </option>
+
+    @for (
+        categoria of categoriasAtivas();
+        track categoria.id
+    ) {
+
+        <option [ngValue]="categoria.id">
+
+            {{ categoria.descricao }}
+            - {{ categoria.tipo }}
+
+        </option>
+
+    }
+
+  </select>
   </div>
   <div class="col-md-6">
     <label class="form-label">Observação</label>

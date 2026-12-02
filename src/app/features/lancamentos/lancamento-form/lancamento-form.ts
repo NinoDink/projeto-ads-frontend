@@ -1,4 +1,4 @@
-import { Component, effect, input, OnInit, output, signal } from '@angular/core';
+import { Component, computed, effect, input, OnInit, output, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Categoria } from '../../../models/categoria.model';
 import { CategoriaService } from '../../../core/services/categoria.service';
@@ -19,6 +19,14 @@ export class LancamentoForm implements OnInit {
   categorias = signal<Categoria[]>([]);
   erro = signal('');
   salvando = signal(false);
+
+  filtroTipo = signal<'TODOS' | 'RECEITA' | 'DESPESA'>('TODOS');
+
+  categoriasAtivas = computed(() =>
+    this.categorias().filter(
+        categoria => categoria.ativa
+    )
+  );
  
   formulario = new FormGroup({
     descricao: new FormControl('', {nonNullable:true,
