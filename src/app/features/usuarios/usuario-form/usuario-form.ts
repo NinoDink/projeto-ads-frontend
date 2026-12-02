@@ -23,6 +23,7 @@ import {
     UsuarioRequest
 } from '../../../models/usuario.model';
 import { UsuarioService } from '../../../core/services/usuario';
+import { ApiErrorService } from '../../../core/services/api-error';
 
 @Component({
     selector: 'app-usuario-form',
@@ -36,6 +37,7 @@ export class UsuarioForm implements OnInit {
     private service = inject(UsuarioService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
+    private apiError = inject(ApiErrorService);
 
     id = signal<number | null>(null);
 
@@ -147,12 +149,13 @@ export class UsuarioForm implements OnInit {
                 this.router.navigate(['/usuarios']);
             },
             error: erro => {
+
                 this.erro.set(
-                    erro.status === 409
-                        ? 'E-mail já cadastrado.'
-                        : 'Erro ao salvar o usuário.'
+                    this.apiError.mensagem(erro)
                 );
+
                 this.salvando.set(false);
+
             }
         });
     }
